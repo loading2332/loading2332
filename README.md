@@ -14,6 +14,9 @@ Aug 2026 – Present
 **DiDi** · Frontend Development Intern, Freight Business Unit  
 Mar 2026 – Jun 2026
 
+### Stats
+<img src="https://github-readme-stats.vercel.app/api?username=loading2332&theme=tokyonight&show_icons=true&hide_border=true&count_private=true" alt="loading2332's GitHub Stats" />
+
 ### Tech Stack
 
 ![Vue](https://img.shields.io/badge/Vue-4FC08D?logo=vuedotjs&logoColor=white)
