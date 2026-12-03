@@ -1,6 +1,9 @@
 name: Update GitHub Stats
 
 on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/stats.yml"]
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
@@ -15,79 +18,58 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate GitHub Stats
+      - name: Check out the original card generator
+        uses: actions/checkout@v4
+        with:
+          repository: stats-organization/github-readme-stats
+          ref: d79be7a9fd50ce38aef89306c8a1185fc0443bc7
+          path: .stats-upstream
+          persist-credentials: false
+
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: "24"
+
+      - name: Install the pinned generator dependencies
+        working-directory: .stats-upstream
+        run: npm ci --omit=dev --ignore-scripts
+
+      - name: Generate and validate the original public card
+        working-directory: .stats-upstream
         env:
+          PAT_1: ${{ github.token }}
           PROFILE_OWNER: ${{ github.repository_owner }}
-          GH_TOKEN: ${{ github.token }}
         run: |
-          python3 - <<'PY'
-          import html
-          import json
-          import os
-          import re
-          from pathlib import Path
-          from urllib.parse import urlencode
-          from urllib.request import Request, urlopen
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { mkdir, readFile, writeFile } from "node:fs/promises";
 
-          owner = os.environ["PROFILE_OWNER"]
-          if not re.fullmatch(r"[A-Za-z0-9-]{1,39}", owner):
-              raise ValueError("Invalid GitHub profile owner")
+          // The repository token cannot traverse other repositories' stargazers
+          // connections. The scalar returns the same count without that traversal.
+          const fetcher = "src/fetchers/stats.js";
+          let source = await readFile(fetcher, "utf8");
+          const connection = /stargazers\s*\{\s*totalCount\s*\}/g;
+          assert.equal([...source.matchAll(connection)].length, 1);
+          assert.equal(source.split("stargazers.totalCount").length - 1, 2);
+          source = source.replace(connection, "stargazerCount")
+            .replaceAll("stargazers.totalCount", "stargazerCount")
+            .replace("ownerAffiliations: OWNER,", "ownerAffiliations: OWNER, privacy: PUBLIC,")
+            .replace("repositoriesContributedTo(first: 1,", "repositoriesContributedTo(first: 1, privacy: PUBLIC,");
+          await writeFile(fetcher, source);
 
-          def get(path, **params):
-              request = Request(
-                  f"https://api.github.com/{path}?{urlencode(params)}",
-                  headers={
-                      "Accept": "application/vnd.github+json",
-                      "User-Agent": "public-profile-stats",
-                      "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
-                  },
-              )
-              with urlopen(request, timeout=30) as response:
-                  return json.load(response)
-
-          def count(path, query):
-              result = get(path, q=query, per_page=1)
-              if result["incomplete_results"]:
-                  raise RuntimeError(f"Incomplete GitHub search: {query}")
-              return result["total_count"]
-
-          stars = 0
-          page = 1
-          while True:
-              repos = get(f"users/{owner}/repos", type="owner", per_page=100, page=page)
-              stars += sum(repo["stargazers_count"] for repo in repos if not repo["fork"] and not repo["private"])
-              if len(repos) < 100:
-                  break
-              page += 1
-
-          rows = [
-              ("★", "Stars on owned repositories", stars),
-              ("◆", "Commits on default branches", count("search/commits", f"author:{owner}")),
-              ("⑂", "Pull requests opened", count("search/issues", f"is:pr is:public author:{owner}")),
-              ("○", "Issues opened", count("search/issues", f"is:issue is:public author:{owner}")),
-          ]
-          entries = []
-          for i, (icon, label, value) in enumerate(rows):
-              y = 65 + i * 25
-              entries.append(
-                  f'<g><text x="24" y="{y}" fill="#bb9af7">{icon}</text>'
-                  f'<text x="48" y="{y}">{label}</text>'
-                  f'<text x="396" y="{y}" text-anchor="end">{value:,}</text></g>'
-              )
-
-          card = (
-              '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="175" '
-              'viewBox="0 0 420 175" role="img" aria-labelledby="title">'
-              '<rect width="420" height="175" rx="8" fill="#1a1b27"/>'
-              f'<title id="title">{html.escape(owner)}: public GitHub stats</title>'
-              '<g font-family="system-ui, sans-serif" font-size="14" fill="#a9b1d6">'
-              '<text x="24" y="33" font-size="19" font-weight="600" fill="#70a5fd">GitHub Stats · Public</text>'
-              + "".join(entries) + '</g></svg>\n'
-          )
-          path = Path("assets/stats.svg")
-          path.parent.mkdir(parents=True, exist_ok=True)
-          path.write_text(card, encoding="utf-8")
-          PY
+          const { fetchStats } = await import("./src/fetchers/stats.js");
+          const { renderStatsCard } = await import("./src/cards/stats.js");
+          const stats = await fetchStats(process.env.PROFILE_OWNER);
+          for (const key of ["totalStars", "totalCommits", "totalPRs", "totalIssues", "contributedTo"]) {
+            assert(Number.isSafeInteger(stats[key]) && stats[key] >= 0, `Invalid ${key}`);
+          }
+          const svg = renderStatsCard(stats, { theme: "tokyonight", show_icons: true, hide_border: true });
+          for (const id of ["stars", "commits", "prs", "issues", "contribs", "rank-circle"]) {
+            assert(svg.includes(`data-testid="${id}"`), `Missing ${id} in SVG`);
+          }
+          await mkdir("../assets", { recursive: true });
+          await writeFile("../assets/stats.svg", svg);
+          JS
 
       - name: Commit SVG
         run: |
