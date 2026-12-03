@@ -13,6 +13,7 @@ permissions:
 
 jobs:
   update-stats:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +21,7 @@ jobs:
       - name: Generate GitHub Stats
         env:
           PROFILE_OWNER: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
           import html
@@ -37,7 +39,11 @@ jobs:
           def get(path, **params):
               request = Request(
                   f"https://api.github.com/{path}?{urlencode(params)}",
-                  headers={"Accept": "application/vnd.github+json", "User-Agent": "public-profile-stats"},
+                  headers={
+                      "Accept": "application/vnd.github+json",
+                      "User-Agent": "public-profile-stats",
+                      "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                  },
               )
               with urlopen(request, timeout=30) as response:
                   return json.load(response)
@@ -52,7 +58,7 @@ jobs:
           page = 1
           while True:
               repos = get(f"users/{owner}/repos", type="owner", per_page=100, page=page)
-              stars += sum(repo["stargazers_count"] for repo in repos if not repo["fork"])
+              stars += sum(repo["stargazers_count"] for repo in repos if not repo["fork"] and not repo["private"])
               if len(repos) < 100:
                   break
               page += 1
