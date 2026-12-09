@@ -9,7 +9,7 @@ Interested in full-stack development and AI agent development.
 ### Internships
 
 **Kuaishou** · Full-Stack Development Intern, Coding Agent  
-Aug 2026 – Present
+Aug 2026 – Dec 2026
 
 **DiDi** · Frontend Development Intern, Freight Business Unit  
 Mar 2026 – Jun 2026
