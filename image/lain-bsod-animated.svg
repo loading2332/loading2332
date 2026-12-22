@@ -8,11 +8,6 @@
      aria-label="Serial Experiments Lain BSOD Pixel Art - Animated">
   <title>Present Day, Present Time — Animated Pixel Art SVG</title>
   <defs>
-    <!-- Rounded card frame clip (matches GitHub / Tokyo Night card aesthetics) -->
-    <clipPath id="clip-card-frame">
-      <rect x="0.5" y="0.5" width="508" height="358" rx="8" ry="8"/>
-    </clipPath>
-
     <!-- Exact pixel-accurate screen clip paths -->
     <clipPath id="clip-left-bsod">
       <path d="M26 129h119v1h-119zM26 130h119v1h-119zM26 131h119v1h-119zM25 132h121v1h-121zM25 133h121v1h-121zM25 134h121v1h-121zM25 135h121v1h-121zM25 136h121v1h-121zM25 137h121v1h-121zM25 138h121v1h-121zM25 139h121v1h-121zM25 140h121v1h-121zM25 141h121v1h-121zM25 142h121v1h-121zM25 143h121v1h-121zM25 144h121v1h-121zM25 145h121v1h-121zM25 146h121v1h-121zM25 147h121v1h-121zM25 148h121v1h-121zM25 149h121v1h-121zM25 150h121v1h-121zM25 151h121v1h-121zM25 152h121v1h-121zM25 153h121v1h-121zM25 154h121v1h-121zM25 155h121v1h-121zM25 156h121v1h-121zM25 157h121v1h-121zM25 158h121v1h-121zM25 159h121v1h-121zM25 160h121v1h-121zM25 161h121v1h-121zM25 162h121v1h-121zM25 163h121v1h-121zM25 164h121v1h-121zM25 165h120v1h-120zM25 166h120v1h-120zM25 167h119v1h-119zM25 168h119v1h-119zM25 169h119v1h-119zM25 170h119v1h-119zM25 171h118v1h-118zM25 172h118v1h-118zM25 173h118v1h-118zM25 174h118v1h-118zM25 175h118v1h-118zM25 176h82v1h-82zM117 176h25v1h-25zM25 177h81v1h-81zM123 177h19v1h-19zM25 178h80v1h-80zM128 178h3v1h-3zM132 178h10v1h-10zM25 179h80v1h-80zM132 179h10v1h-10zM25 180h80v1h-80zM136 180h6v1h-6zM25 181h80v1h-80zM138 181h3v1h-3zM25 182h81v1h-81zM25 183h81v1h-81zM25 184h81v1h-81zM25 185h81v1h-81zM25 186h81v1h-81zM25 187h82v1h-82zM25 188h82v1h-82zM25 189h82v1h-82zM25 190h83v1h-83zM115 190h2v1h-2zM25 191h83v1h-83zM115 191h3v1h-3zM25 192h83v1h-83zM115 192h5v1h-5zM25 193h83v1h-83zM115 193h6v1h-6zM25 194h84v1h-84zM116 194h6v1h-6zM25 195h77v1h-77zM116 195h8v1h-8zM25 196h75v1h-75zM116 196h8v1h-8zM25 197h75v1h-75zM116 197h7v1h-7zM25 198h75v1h-75zM116 198h7v1h-7zM25 199h75v1h-75zM104 199h2v1h-2zM116 199h7v1h-7zM25 200h76v1h-76zM104 200h5v1h-5zM116 200h7v1h-7zM25 201h76v1h-76zM105 201h6v1h-6zM116 201h7v1h-7zM25 202h77v1h-77zM105 202h17v1h-17zM25 203h77v1h-77zM106 203h16v1h-16zM25 204h78v1h-78zM106 204h16v1h-16zM25 205h75v1h-75zM106 205h16v1h-16zM30 206h71v1h-71zM107 206h15v1h-15zM33 207h68v1h-68zM107 207h15v1h-15zM33 208h72v1h-72zM108 208h14v1h-14zM33 209h89v1h-89zM33 210h89v1h-89zM33 211h89v1h-89zM33 212h89v1h-89z"/>
@@ -69,7 +64,7 @@
     }
     svg {
       shape-rendering: crispEdges;
-      background: transparent;
+      background: #000000;
     }
 
     /* === 1. Lain Natural Blinking (10.5s organic cycle: single blink + subtle double blink) === */
@@ -287,7 +282,6 @@
     .tear-2 { animation: tearSlice2 9.2s steps(1, end) infinite; }
   ]]></style>
 
-  <g clip-path="url(#clip-card-frame)">
   <!-- Layer 0: Base Pixel Art Scene (lossless native 509x359, ASCII ghost separated) -->
   <use href="#base-scene"/>
 
@@ -398,8 +392,4 @@
   <g clip-path="url(#clip-tear-2)">
     <use class="tear-2" href="#base-scene"/>
   </g>
-  </g>
-  <!-- Subtle Tokyo Night hairline frame -->
-  <rect x="0.5" y="0.5" width="508" height="358" rx="8" ry="8"
-        fill="none" stroke="#292e42" stroke-width="1" shape-rendering="geometricPrecision"/>
 </svg>
