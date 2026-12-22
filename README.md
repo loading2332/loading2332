@@ -1,26 +1,30 @@
 <div align="center">
-  <img src="image/lain-bsod-animated.svg" width="75%" alt="Present Day, Present Time" />
-</div>
-<br>
+  <img src="image/lain-bsod-animated.svg" width="509" alt="Present Day, Present Time" />
 
-Undergraduate · Graduating in 2028  
-Interested in full-stack development and AI agent development.
+  <h3>Zn</h3>
+  <p>
+    Undergraduate · Graduating in 2028<br />
+    Interested in full-stack development and AI agent development.
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Vue-1a1b27?style=flat-square&logo=vuedotjs&logoColor=4FC08D" alt="Vue" />
+    <img src="https://img.shields.io/badge/React-1a1b27?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
+    <img src="https://img.shields.io/badge/TypeScript-1a1b27?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Python-1a1b27?style=flat-square&logo=python&logoColor=3776AB" alt="Python" />
+    <img src="https://img.shields.io/badge/Go-1a1b27?style=flat-square&logo=go&logoColor=00ADD8" alt="Go" />
+  </p>
+</div>
+
+---
+
+<img align="right" src="assets/stats.svg" width="420" alt="Zn's GitHub Stats" />
 
 ### Internships
 
-**Kuaishou** · Full-Stack Development Intern, Coding Agent  
-Aug 2026 – Dec 2026
+**Kuaishou** · <sub>Aug 2026 – Dec 2026</sub>  
+Full-Stack Development Intern, Coding Agent
 
-**DiDi** · Frontend Development Intern, Freight Business Unit  
-Mar 2026 – Jun 2026
+**DiDi** · <sub>Mar 2026 – Jun 2026</sub>  
+Frontend Development Intern, Freight Business Unit
 
-### Stats
-![GitHub Stats](./assets/stats.svg)
-
-### Tech Stack
-
-![Vue](https://img.shields.io/badge/Vue-4FC08D?logo=vuedotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?logo=go&logoColor=white)
+<br clear="right" />
