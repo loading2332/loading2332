@@ -59,11 +59,10 @@
 
   <style><![CDATA[
     .px {
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
+      image-rendering: auto;
     }
     svg {
-      shape-rendering: crispEdges;
+      shape-rendering: auto;
       background: #000000;
     }
 
