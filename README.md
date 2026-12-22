@@ -1,7 +1,5 @@
-<img align="right" src="image/lain-bsod-animated.svg" width="48%" alt="Present Day, Present Time" />
-
-<div align="left">
-  <img src="image/zinc.svg" width="25%" alt="animation" />
+<div align="center">
+  <img src="image/lain-bsod-animated.svg" width="75%" alt="Present Day, Present Time" />
 </div>
 <br>
 
@@ -15,8 +13,6 @@ Aug 2026 – Dec 2026
 
 **DiDi** · Frontend Development Intern, Freight Business Unit  
 Mar 2026 – Jun 2026
-
-<br clear="right" />
 
 ### Stats
 ![GitHub Stats](./assets/stats.svg)
